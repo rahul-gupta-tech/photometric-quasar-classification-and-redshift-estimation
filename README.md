@@ -1,74 +1,122 @@
 # photometric-quasar-classification-and-redshift-estimation
 A probabilistic machine-learning framework for quasar classification and photometric redshift estimation using DECaLS and WISE survey photometry.
 
+# Overview
+
 This repository documents my MSci Physics research project completed at Imperial College London in 2021.
 
-The project investigated the use of probabilistic machine-learning techniques to classify quasars and estimate their photometric redshifts using optical photometry from the Dark Energy Camera Legacy Survey (DECaLS) and mid-infrared photometry from the Wide-field Infrared Survey Explorer (WISE).
+The project investigated the use of probabilistic machine learning techniques to classify quasars and estimate their photometric redshifts using optical photometry from the Dark Energy Camera Legacy Survey (DECaLS) and mid-infrared photometry from the Wide-field Infrared Survey Explorer (WISE).
 
-The work implemented a Bayesian classification framework based on Gaussian Mixture Models (GMMs) and Extreme Deconvolution (XD), allowing both probabilistic quasar classification and photometric redshift probability density function estimation.
+The work implemented a Bayesian classification framework based on Gaussian Mixture Models (GMMs) and Extreme Deconvolution (XD), allowing both probabilistic quasar classification and photometric redshift estimation.
 
-Supervisor: Dr Boris Leistedt
+**Project title:** Classifying Quasars and Predicting their Redshifts Using DECaLS and WISE Photometry
 
-Project title: Classifying Quasars and Predicting their Redshifts Using DECaLS and WISE Photometry
+---
 
-Methodology
-Data Sources
-Dark Energy Camera Legacy Survey (DECaLS) optical photometry
-WISE mid-infrared photometry
-Spectroscopic labels and redshifts from SDSS DR14
-Data Preparation
-Cross-matched DECaLS and WISE catalogues with SDSS spectroscopic classifications
-Applied photometric and spectroscopic quality cuts
-Selected point-source objects only
-Constructed a dataset containing 451,177 quasars and 311,991 stars
-Feature Engineering
+## Research Question
 
-Objects were represented using:
+Can machine learning be used to distinguish quasars from stars using photometric survey data while simultaneously estimating quasar redshifts?
 
-g/r
-z/r
-W1/r
-W2/r
-r-band flux
+---
 
-Relative fluxes were used instead of colours because photometric uncertainties are closer to Gaussian.
+## Data Sources
 
-Machine Learning Model
-Bayesian binary classifier
-Gaussian Mixture Models (GMMs)
-Extreme Deconvolution (XDGMM)
-4-fold cross-validation
-Bayesian Information Criterion (BIC) optimisation
+- DECaLS optical photometry (g, r, z bands)
+- WISE mid-infrared photometry (W1, W2 bands)
+- SDSS DR14 spectroscopic classifications and redshifts
 
-The final model used 60 Gaussian components for both the stellar and quasar populations.
+After quality cuts, the final dataset contained:
 
-Redshift Estimation
+- 451,177 quasars
+- 311,991 stars
 
-The quasar model was extended with an additional redshift dimension, allowing photometric redshift probability density functions to be generated simultaneously with classification probabilities.
+---
 
-Key Results
-Quasar Classification
+## Results
 
-Using DECaLS and WISE photometry:
+### Quasar Classification
 
-Purity: 99.8%
-Completeness: 98.7%
-ROC AUC: 0.998
+Using DECaLS + WISE photometry:
 
-The probabilistic Bayesian classifier outperformed traditional colour-cut selection methods at all redshifts and survey depths.
+| Metric | Value |
+|----------|----------|
+| Purity | 99.8% |
+| Completeness | 98.7% |
+| ROC AUC | 0.998 |
 
-Impact of Mid-Infrared Data
+The probabilistic classifier outperformed traditional colour-cut methods across all redshifts and survey depths.
 
-Adding WISE photometry significantly improved classification performance compared with optical-only models.
-
-Photometric Redshift Estimation
-
-The model generated full photometric redshift probability distributions for quasars.
+### Photometric Redshift Estimation
 
 Performance:
 
-74.1% of quasars achieved redshift accuracy better than Δz < 0.1
-Bias: -0.013
-Precision: 0.17
+| Metric | Value |
+|----------|----------|
+| Δz < 0.1 Accuracy | 74.1% |
+| Bias | -0.013 |
+| Precision | 0.17 |
 
-The project also evaluated the quality of redshift probability density functions using Probability Integral Transform (PIT) and Quantile-Quantile (QQ) diagnostics.
+The model generated full photometric redshift probability density functions (PDFs) for each quasar candidate.
+
+---
+
+## Methodology
+
+### Data Preparation
+
+- Cross-matched DECaLS and WISE catalogues with SDSS spectroscopy
+- Applied photometric and spectroscopic quality cuts
+- Selected point-source objects only
+- Corrected quasar fluxes for Galactic extinction
+
+### Feature Engineering
+
+The model used:
+
+- g/r
+- z/r
+- W1/r
+- W2/r
+- r-band flux
+
+Relative fluxes were chosen instead of colours because photometric uncertainties are more closely Gaussian.
+
+### Machine Learning Approach
+
+- Bayesian binary classifier
+- Gaussian Mixture Models (GMMs)
+- Extreme Deconvolution (XD)
+- 4-fold cross-validation
+- Bayesian Information Criterion (BIC) optimisation
+
+The final model used 60 Gaussian components.
+
+---
+
+## Skills Demonstrated
+
+- Python
+- Machine Learning
+- Bayesian Statistics
+- Data Analysis
+- Model Selection
+- Cross-Validation
+- Scientific Computing
+- Data Visualisation
+- Research Methods
+
+---
+
+## Report
+
+The full dissertation can be found in:
+
+`Rahul_Gupta_MSci_Report.pdf`
+
+---
+
+## Future Work
+
+The original implementation was completed in 2021 and the source code is no longer available.
+
+Future work would involve rebuilding the pipeline using modern Python machine learning frameworks and reproducing the published results.
